@@ -85,13 +85,13 @@
         "F03",
         "F04"
       ],
-      "status": "pending",
+      "status": "done",
       "cycles": 0,
       "failure_reason": null,
-      "report_path": null,
-      "started_at": null,
-      "updated_at": "2026-11-28T18:58:55Z",
-      "completed_at": null
+      "report_path": "docs/F06-api-de-parceiros/eval-report-2026-11-28T21-16-12Z.md",
+      "started_at": "2026-11-28T21:24:54Z",
+      "updated_at": "2026-11-28T21:24:54Z",
+      "completed_at": "2026-11-28T21:24:54Z"
     },
     "F07": {
       "name": "Operações do organizador",
