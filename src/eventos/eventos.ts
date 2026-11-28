@@ -3,6 +3,7 @@ import { contarOcupados } from '../ingressos/ocupacao.js';
 import { randomUUID } from 'node:crypto';
 import type { Pool } from 'pg';
 import { fusoEventos, type DadosEvento } from './dados.js';
+import { OperacoesEvento } from './operacoes.js';
 
 export type EventoPublico = {
   id: string;
@@ -24,7 +25,11 @@ const camposPublicos = 'id, name, starts_at, location, price_cents';
 const camposGestao = camposPublicos + ', capacity, status';
 
 export class Eventos {
-  constructor(private readonly banco: Pool) {}
+  readonly operacoes: OperacoesEvento;
+
+  constructor(private readonly banco: Pool) {
+    this.operacoes = new OperacoesEvento(banco);
+  }
 
   async listarPublicados(): Promise<EventoPublico[]> {
     const { rows } = await this.banco.query<EventoPublico>(

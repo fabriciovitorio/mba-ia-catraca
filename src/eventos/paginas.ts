@@ -46,7 +46,7 @@ export function formularioEvento(
   const status = evento ? `<p>Status: ${rotulos[evento.status]}</p>` : '';
   const publicar = evento?.status === 'draft' ? `<form method="post" action="${areaEventos}/${evento.id}/publicar">
     <input type="hidden" name="csrf" value="${csrf}"><button>Publicar evento</button></form>` : '';
-  const editar = evento?.status === 'cancelled' ? '<p>Evento cancelado.</p>' : `
+  const editar = evento?.status === 'cancelled' ? '<p>Evento cancelado</p>' : `
     <form method="post" action="${rota}">
       <input type="hidden" name="csrf" value="${csrf}">
       <p><label>Nome <input name="nome" value="${valor('nome')}" maxlength="150" required></label></p>
