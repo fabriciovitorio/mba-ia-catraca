@@ -69,13 +69,13 @@
         "F02",
         "F04"
       ],
-      "status": "pending",
+      "status": "done",
       "cycles": 0,
       "failure_reason": null,
-      "report_path": null,
-      "started_at": null,
-      "updated_at": "2026-11-28T18:58:55Z",
-      "completed_at": null
+      "report_path": "docs/F05-compra-pela-vitrine/eval-report-20261128T211535Z.md",
+      "started_at": "2026-11-28T21:24:52Z",
+      "updated_at": "2026-11-28T21:24:52Z",
+      "completed_at": "2026-11-28T21:24:52Z"
     },
     "F06": {
       "name": "API de parceiros",
