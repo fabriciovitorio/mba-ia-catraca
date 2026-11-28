@@ -50,7 +50,8 @@
 
 ## Desenvolvimento orientado por especificações
 
-- Consulte `docs/PRD.md` para o escopo, as dependências, as waves e os critérios de aceite.
-- Consulte `docs/prd_progress.json` para o estado por feature e o relatório de avaliação mais recente.
-- Use as skills Codex em `.agents/skills/` para escrever o PRD e os contratos, implementar as features e avaliar cada contrato com um agente independente.
+- Consulte `docs/PRD.md` para o escopo, as dependências, as ondas e os critérios de aceite.
+- Consulte `docs/prd_progress.json` para o estado por funcionalidade e o relatório de avaliação mais recente.
+- Use as skills Codex em `.agents/skills/` para escrever o PRD e os contratos, implementar as funcionalidades e avaliar cada contrato com um agente independente.
 - Registre o andamento ao concluir cada etapa e aguarde autorização antes de iniciar a próxima.
+- Escreva documentação, especificações, planos, contratos, relatórios, instruções das skills e textos da interface em português do Brasil. Preserve os nomes técnicos, os identificadores e os valores públicos exigidos pelos contratos.

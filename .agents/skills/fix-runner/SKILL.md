@@ -1,10 +1,10 @@
 ---
 name: fix-runner
-description: Correct failures in a feature's independent evaluation or resolve its authorized integration conflicts, then run gates and commit the scoped fix.
+description: Corrige falhas da avaliação independente ou conflitos de integração autorizados, roda as verificações e registra um commit com a correção.
 ---
 
-# Fix Runner
+# Correção de funcionalidade
 
-Adapted from VideoMax's Fix Runner.
+Adaptada da skill Fix Runner do VideoMax.
 
-Read the feature contract and latest evaluation, reproduce the failures and repair their causes within the branch. Preserve the existing report and expected behavior. Add regression coverage where needed and run the affected checks and full gates before committing. For integration conflicts, inspect both sides and preserve the handoff interfaces. Report conflicts you cannot resolve without a product decision. Return the new SHA and findings for a fresh evaluation.
+Leia o contrato e a avaliação mais recente. Reproduza as falhas e corrija suas causas na branch da funcionalidade. Preserve o relatório anterior e o comportamento esperado. Inclua cobertura de regressão quando necessário e rode as verificações afetadas e as gerais antes do commit. Em conflitos de integração, examine os dois lados e preserve as interfaces acordadas. Informe conflitos que exigem uma decisão de produto. Devolva o novo SHA e os resultados para uma avaliação independente.

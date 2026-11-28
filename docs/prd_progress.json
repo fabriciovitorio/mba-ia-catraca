@@ -4,7 +4,7 @@
   "generated_at": "2026-11-28T18:58:55Z",
   "features": {
     "F01": {
-      "name": "Local harness",
+      "name": "Infraestrutura local",
       "priority": 1,
       "wave": 1,
       "dependencies": [],
@@ -17,7 +17,7 @@
       "completed_at": null
     },
     "F02": {
-      "name": "Accounts and sessions",
+      "name": "Contas e sessões",
       "priority": 1,
       "wave": 2,
       "dependencies": [
@@ -32,7 +32,7 @@
       "completed_at": null
     },
     "F03": {
-      "name": "Event management and storefront",
+      "name": "Gestão de eventos e vitrine",
       "priority": 1,
       "wave": 3,
       "dependencies": [
@@ -47,7 +47,7 @@
       "completed_at": null
     },
     "F04": {
-      "name": "Ticketing and payments",
+      "name": "Ingressos e pagamentos",
       "priority": 1,
       "wave": 4,
       "dependencies": [
@@ -62,7 +62,7 @@
       "completed_at": null
     },
     "F05": {
-      "name": "Storefront checkout and personal tickets",
+      "name": "Compra pela vitrine e meus ingressos",
       "priority": 1,
       "wave": 5,
       "dependencies": [
@@ -78,7 +78,7 @@
       "completed_at": null
     },
     "F06": {
-      "name": "Partner API",
+      "name": "API de parceiros",
       "priority": 1,
       "wave": 5,
       "dependencies": [
@@ -94,7 +94,7 @@
       "completed_at": null
     },
     "F07": {
-      "name": "Organizer operations",
+      "name": "Operações do organizador",
       "priority": 1,
       "wave": 5,
       "dependencies": [

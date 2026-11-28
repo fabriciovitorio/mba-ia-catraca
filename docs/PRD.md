@@ -1,64 +1,64 @@
 # Catraca
 
-## 1. Executive Summary
+## 1. Resumo executivo
 
-Catraca is a local event and ticketing platform. Visitors browse published events, participants buy individual tickets, partners sell through a fixed HTTP API, and organizers manage their own events. Both sales channels share capacity, payment outcomes, check-in, cancellation and reporting.
+O Catraca é uma plataforma local de eventos e ingressos. Visitantes consultam eventos publicados, participantes compram ingressos individuais, parceiros vendem pela API e organizadores gerenciam os próprios eventos. Os dois canais compartilham lotação, resultados do pagamento, check-in, cancelamento e indicadores.
 
-## 2. Problem and Opportunity
+## 2. Problema e oportunidade
 
-Organizers need a consistent view of tickets sold through the storefront and partners. A pending payment must reserve a seat immediately, and an event cancellation must remain effective even when a gateway response arrives later. Catraca gives both sales channels the same ticket lifecycle and gives organizers one management page per event.
+O organizador precisa acompanhar em um só lugar os ingressos vendidos na vitrine e por parceiros. Um pagamento pendente precisa ocupar uma vaga imediatamente, e o cancelamento do evento precisa continuar valendo após uma resposta tardia do gateway. O Catraca unifica o ciclo de vida dos ingressos e oferece uma página de gestão por evento.
 
-## 3. Target Audience
+## 3. Público-alvo
 
-| Actor | Use |
+| Perfil | Uso |
 | --- | --- |
-| Visitor | Browse the public event storefront without signing in. |
-| Participant | Self-register with name, email and password, sign in and out, buy and review personal tickets. |
-| Organizer | Sign in with a seeded account and manage owned events. |
-| Partner system | List events, buy tickets and query tickets using the documented API key. |
+| Visitante | Consulta os eventos na vitrine sem entrar na conta. |
+| Participante | Cadastra nome, e-mail e senha, entra, sai, compra e consulta os próprios ingressos. |
+| Organizador | Entra com uma conta da carga inicial e gerencia seus eventos. |
+| Sistema parceiro | Lista eventos, compra e consulta ingressos com a chave de API documentada. |
 
-## 4. Objectives
+## 4. Objetivos
 
-- Verify every rule from R01 through R13 and the three fixed partner routes.
-- In each of two separate five-seat events, accept exactly five of 30 concurrent purchases.
-- Apply fast simulated gateway outcomes within five seconds and reconcile tickets within ten seconds of event cancellation.
-- Demonstrate a clean-clone start, stop and restart through the harness, and complete one parallel wave with overlapping commit intervals in merged PRs.
+- Verificar todas as regras de R01 a R13 e as três rotas fixas de parceiros.
+- Aceitar exatamente cinco de 30 compras simultâneas em cada um de dois eventos com cinco vagas.
+- Aplicar resultados rápidos do simulador em até cinco segundos e atualizar os ingressos em até dez segundos após o cancelamento do evento.
+- Demonstrar subida, parada e reinício a partir de clone limpo e concluir uma onda paralela com intervalos de commits sobrepostos nos PRs mesclados.
 
-## 5. User Stories
+## 5. Histórias de usuário
 
-| Feature | Story |
+| Funcionalidade | História |
 | --- | --- |
-| F01 | As an evaluator, I can start a seeded clone, run gates and stop all project services using documented commands. |
-| F02 | As a participant, I can create an account and sign in and out. As an organizer, I can access the organizer area with my seeded credentials. |
-| F03 | As an organizer, I can create, edit and publish my events and open each management page directly. As a visitor, I can see public events. |
-| F04 | As a buyer, my purchase immediately reserves a seat while the gateway processes payment. |
-| F05 | As a participant, I can buy through the storefront and see the event, status and code of my tickets. |
-| F06 | As a partner, I can list available events, buy tickets and query their status through the fixed API. |
-| F07 | As an organizer, I can check in guests, monitor my event and cancel it permanently. |
+| F01 | Como avaliador, posso subir um clone com a carga inicial, rodar as verificações e parar todos os serviços com os comandos documentados. |
+| F02 | Como participante, posso criar uma conta, entrar e sair. Como organizador, posso acessar minha área com as credenciais da carga inicial. |
+| F03 | Como organizador, posso criar, editar, publicar e acessar diretamente a página de gestão de cada evento. Como visitante, posso consultar eventos públicos. |
+| F04 | Como comprador, minha compra ocupa uma vaga enquanto o gateway processa o pagamento. |
+| F05 | Como participante, posso comprar pela vitrine e ver o evento, o status e o código dos meus ingressos. |
+| F06 | Como parceiro, posso listar eventos, comprar e consultar ingressos pela API. |
+| F07 | Como organizador, posso fazer check-in, acompanhar indicadores e cancelar definitivamente meu evento. |
 
-## 6. Functionalities
+## 6. Funcionalidades
 
-| ID | Feature | Provides | Consumes |
+| ID | Funcionalidade | Fornece | Consome |
 | --- | --- | --- | --- |
-| F01 | Local harness | Reproducible startup, teardown, migrations, seed entry point, health checks and gates. | None. |
-| F02 | Accounts and sessions | Participant registration, login/logout, session identity and role checks. Seeded organizer A, organizer B and participant. | F01 runtime and seed entry point. |
-| F03 | Event management and storefront | Event lifecycle and ownership, public event read model, stable management URL and base validation. | F02 identity and organizer role. |
-| F04 | Ticketing and payments | Shared reservation, capacity invariant and availability, price snapshot, gateway state machine, ticket lookup by ID or code and by participant, and atomic cancellation/reconciliation operation for F07. | F03 event data, ownership and lifecycle. |
-| F05 | Storefront checkout and personal tickets | Participant checkout, sold-out message, and the personal ticket list. | F02 participant identity. F04 reservation, availability and participant ticket lookup. |
-| F06 | Partner API | Key validation and three fixed public routes, a second sales channel and cross-channel ticket query. | F03 public event metadata. F04 reservation, availability and ticket lookup. |
-| F07 | Organizer operations | Prioritized check-in, cancellation action and dashboard on the event management page. | F03 owned event route and authorization. F04 ticket states, codes, prices, availability and atomic cancellation operation. |
+| F01 | Infraestrutura local | Subida reproduzível, parada, migrações, comando de carga inicial, verificações de saúde e de qualidade. | Nenhuma dependência. |
+| F02 | Contas e sessões | Cadastro de participante, entrada, saída, identidade da sessão e verificação de perfil. Carga inicial com organizador A, organizador B e participante. | Ambiente e comando de carga inicial de F01. |
+| F03 | Gestão de eventos e vitrine | Ciclo de vida, propriedade e validações básicas de eventos, consulta pública e URL estável de gestão. | Identidade e perfil de organizador de F02. |
+| F04 | Ingressos e pagamentos | Reserva compartilhada, controle de lotação, vagas disponíveis, preço da compra, transições do gateway, consulta por identificador, código ou participante, e operação atômica de cancelamento e atualização dos ingressos para F07. | Dados, propriedade e ciclo de vida dos eventos de F03. |
+| F05 | Compra pela vitrine e meus ingressos | Compra pelo participante, aviso de lotação esgotada e lista de ingressos pessoais. | Identidade de participante de F02. Reserva, disponibilidade e consulta por participante de F04. |
+| F06 | API de parceiros | Validação da chave, três rotas públicas fixas, segundo canal de venda e consulta de ingressos dos dois canais. | Dados públicos dos eventos de F03. Reserva, disponibilidade e consulta de ingressos de F04. |
+| F07 | Operações do organizador | Check-in com ordem definida de verificações, ação de cancelamento e painel na página de gestão. | Rota e autorização do proprietário de F03. Estados, códigos, preços, disponibilidade e cancelamento atômico de F04. |
 
-F04 owns seat-sensitive writes and payment transitions. The F03 event edit flow must use that invariant once ticketing is present. Cancellation and payment settlement must coordinate with the same state so that a late outcome cannot reverse a terminal cancellation. F05 and F06 share the F04 reservation operation and can implement their respective surfaces concurrently.
+F04 controla as operações que afetam a lotação e as transições de pagamento. A edição de F03 deve usar o mesmo controle a partir da integração de F04. O cancelamento e o processamento da resposta do gateway devem coordenar o acesso ao mesmo estado, impedindo que um resultado tardio reverta um cancelamento. F05 e F06 podem avançar em paralelo usando a mesma operação de reserva de F04.
 
-User-visible ticket labels are `pendente`, `confirmado`, `recusado`, `cancelado` and `estornado`. API values are `pending`, `confirmed`, `declined`, `cancelled` and `refunded`. Check-in is a separate boolean, `checkedIn`.
+Os rótulos da interface são `pendente`, `confirmado`, `recusado`, `cancelado` e `estornado`. Na API, os valores correspondentes são `pending`, `confirmed`, `declined`, `cancelled` e `refunded`. O check-in é registrado separadamente no campo booleano `checkedIn`.
 
-## 7. Out of Scope
+## 7. Fora de escopo
 
-Deployment and nonlocal environments, a real payment gateway, email and notifications, a mobile app and visual design grading, self-registration for organizers, multiple tickets per purchase, seat maps, participant cancellations or transfers, real-time updates and a fixed product time zone. Page reload is sufficient to observe payment and dashboard changes.
+Implantação e ambientes além do local, gateway real, e-mail e notificações, aplicativo móvel e avaliação visual, cadastro de organizador pelo produto, múltiplos ingressos por compra, mapa de assentos, cancelamento ou transferência pelo participante, atualizações em tempo real e exigência de fuso horário fixo. Recarregar a página é suficiente para consultar novos status e indicadores.
 
-## 8. Dependency Graph
+## 8. Grafo de dependências
 
-Arrows run from provider to consumer.
+As setas vão de quem fornece para quem consome.
 
 ```mermaid
 graph TD
@@ -73,86 +73,86 @@ graph TD
   F04 --> F07
 ```
 
-| ID | Feature | Dependencies | Wave | Priority |
+| ID | Funcionalidade | Dependências | Onda | Prioridade |
 | --- | --- | --- | --- | --- |
-| F01 | Local harness | — | 1 | 1 |
-| F02 | Accounts and sessions | F01 | 2 | 1 |
-| F03 | Event management and storefront | F02 | 3 | 1 |
-| F04 | Ticketing and payments | F03 | 4 | 1 |
-| F05 | Storefront checkout and personal tickets | F02, F04 | 5 | 1 |
-| F06 | Partner API | F03, F04 | 5 | 1 |
-| F07 | Organizer operations | F03, F04 | 5 | 1 |
+| F01 | Infraestrutura local | — | 1 | 1 |
+| F02 | Contas e sessões | F01 | 2 | 1 |
+| F03 | Gestão de eventos e vitrine | F02 | 3 | 1 |
+| F04 | Ingressos e pagamentos | F03 | 4 | 1 |
+| F05 | Compra pela vitrine e meus ingressos | F02, F04 | 5 | 1 |
+| F06 | API de parceiros | F03, F04 | 5 | 1 |
+| F07 | Operações do organizador | F03, F04 | 5 | 1 |
 
-- Wave 1 prepares the runtime and gates.
-- Wave 2 establishes identities and seeded roles.
-- Wave 3 delivers the organizer event lifecycle and storefront catalog.
-- Wave 4 establishes the shared ticketing and payment behavior.
-- Wave 5 delivers the participant, partner and organizer surfaces. F05 and F06 are the designated parallel pair. Begin from the same integrated F04 base and agree on module and route ownership before branching.
+- A onda 1 prepara o ambiente e as verificações de qualidade.
+- A onda 2 estabelece as identidades e carrega os perfis.
+- A onda 3 entrega o ciclo de vida dos eventos e o catálogo público.
+- A onda 4 entrega o núcleo compartilhado de ingressos e pagamentos.
+- A onda 5 entrega as operações de participantes, parceiros e organizadores. F05 e F06 são a dupla paralela. Partem da mesma base com F04 integrada e definem antes as responsabilidades sobre módulos e rotas.
 
-## 9. Acceptance Criteria
+## 9. Critérios de aceite
 
-### F01 · Local harness
+### F01 · Infraestrutura local
 
-- **AC-F01-01** A documented command starts a clean clone, runs migrations and invokes the seed entry point before serving the product. Rerunning the seed entry point succeeds without duplicates. F02 supplies the required demo accounts and verifies their presence after startup.
-- **AC-F01-02** The documented stop command ends every service started by the project. Its ports stop responding, no project containers remain running, and a fresh start works.
-- **AC-F01-03** A documented gates command runs automated tests and passes on `main`. The root AGENTS.md lists the commands, working rules and artifact map.
-- **AC-F01-04** The default environment runs the simulated payments configuration with no real gateway credentials.
+- **AC-F01-01** Um comando documentado sobe um clone limpo, executa as migrações e chama a carga inicial antes de disponibilizar o produto. Reexecutar a carga inicial funciona sem duplicar dados. F02 fornece as contas de demonstração e verifica sua presença após a subida.
+- **AC-F01-02** O comando de parada encerra todos os serviços iniciados. As portas param de responder, nenhum contêiner do projeto continua executando e a subida seguinte funciona.
+- **AC-F01-03** Um comando documentado executa testes automatizados e passa na `main`. O AGENTS.md da raiz lista os comandos, as regras de trabalho e o mapa dos artefatos.
+- **AC-F01-04** O ambiente padrão usa a configuração simulada de pagamentos, sem credenciais reais de gateway.
 
-### F02 · Accounts and sessions
+### F02 · Contas e sessões
 
-- **AC-F02-01** A new participant can register with name, email and password, sign in and sign out. Organizer accounts come from seed and public registration cannot assign the organizer role.
-- **AC-F02-02** The seed provides two distinct organizer accounts and one participant. Each can sign in with its documented credentials after restart.
+- **AC-F02-01** Um participante novo pode cadastrar nome, e-mail e senha, entrar e sair. As contas de organizador vêm da carga inicial e o cadastro público não permite atribuir esse perfil.
+- **AC-F02-02** A carga inicial oferece duas contas distintas de organizador e uma de participante. Depois do reinício, todas conseguem entrar com as credenciais documentadas.
 
-### F03 · Event management and storefront
+### F03 · Gestão de eventos e vitrine
 
-- **AC-F03-01 (R01)** Create and edit require a name, future start date and time, location, integer capacity of at least one, and a positive BRL price. Attempts using past start times are rejected.
-- **AC-F03-02 (R02, R04)** A new event starts as a draft and stays out of the public storefront. Publishing shows it in the storefront. An owned event has its own management URL for editing and publication, extended with operations by F07.
-- **AC-F03-03 (R13)** Organizer B cannot see or operate organizer A's event from the organizer list, by direct URL or through event mutations. A participant and a signed-out visitor cannot access the organizer area. Restricted responses expose no event data.
+- **AC-F03-01 (R01)** A criação e a edição exigem nome, data e hora futuras, local, lotação inteira de pelo menos uma vaga e preço positivo em reais. Uma data de início no passado é rejeitada.
+- **AC-F03-02 (R02, R04)** Um evento novo é rascunho e fica fora da vitrine. Ao ser publicado, aparece na vitrine. Cada evento tem uma URL própria de gestão que permite editar e publicar. F07 acrescenta as operações de gestão.
+- **AC-F03-03 (R13)** O organizador B não pode ver nem operar um evento de A pela lista, por URL direta ou por operações que alterem o evento. Participantes e visitantes sem sessão não acessam a área de organizador. Respostas a acessos restritos não revelam dados do evento.
 
-### F04 · Ticketing and payments
+### F04 · Ingressos e pagamentos
 
-- **AC-F04-01 (R02, R05, R06, R09)** Only published, non-cancelled events accept purchases. A valid purchase creates exactly one pending ticket with a unique code and immediately occupies one seat. The response completes before gateway settlement. Occupancy is pending plus confirmed, including checked-in confirmed tickets. Availability is capacity less occupancy, or zero when cancelled.
-- **AC-F04-02 (R07)** In each of two separate events of capacity five, 30 simultaneous requests to reserve seats produce exactly five accepted purchases and 25 sold-out outcomes. The database never holds more occupied seats than capacity.
-- **AC-F04-03 (R08)** A card with fewer or more than 16 digits or a non-digit is rejected before a ticket exists. The simulator approves suffix `0001` and declines `0002` or any unrecognized suffix within 2–5 seconds. Suffix `0003` approves and `0004` declines within 30–40 seconds. A decline releases its seat.
-- **AC-F04-04 (R03, R12)** Each reservation keeps the purchase-time price. Changing the event price affects future purchases. Decreasing capacity below occupancy is rejected, and an eligible increase succeeds.
-- **AC-F04-05 (R11)** Cancellation makes a published event unavailable and irreversible. Within ten seconds, confirmed tickets become refunded and pending tickets become cancelled. A later approval or decline leaves those terminal states intact.
+- **AC-F04-01 (R02, R05, R06, R09)** Apenas eventos publicados e não cancelados aceitam compras. Uma compra válida cria um ingresso pendente com código único, ocupa uma vaga imediatamente e responde antes do processamento pelo gateway. A ocupação é a soma de pendentes e confirmados, inclusive confirmados com check-in. As vagas disponíveis correspondem à lotação menos a ocupação e são zero após o cancelamento.
+- **AC-F04-02 (R07)** Em cada um de dois eventos distintos com lotação cinco, 30 reservas simultâneas produzem exatamente cinco compras aceitas e 25 resultados de lotação esgotada. A ocupação no banco nunca ultrapassa a lotação.
+- **AC-F04-03 (R08)** Cartão com comprimento diferente de 16 dígitos ou com caractere que não seja dígito é rejeitado antes da criação do ingresso. O simulador aprova o final `0001` e recusa o final `0002` ou outro final desconhecido em 2–5 segundos. O final `0003` aprova e o final `0004` recusa em 30–40 segundos. A recusa libera a vaga.
+- **AC-F04-04 (R03, R12)** A reserva registra o preço vigente na compra. A mudança de preço afeta as compras futuras. Reduzir a lotação abaixo da ocupação é rejeitado, e um aumento válido é aceito.
+- **AC-F04-05 (R11)** O cancelamento torna o evento publicado indisponível de forma irreversível. Em até dez segundos, os confirmados passam a estornados e os pendentes a cancelados. Uma aprovação ou recusa tardia preserva esses estados finais.
 
-### F05 · Storefront checkout and personal tickets
+### F05 · Compra pela vitrine e meus ingressos
 
-- **AC-F05-01 (R06, R08, R09)** A signed-in participant can buy one ticket from the storefront and see its event, localized status and code under “Meus ingressos”. A `0001` purchase appears pending then confirmed within five seconds. The list contains only that participant's purchases.
-- **AC-F05-02 (R05, R07)** While pending and confirmed tickets fill an event, the storefront displays “Ingressos esgotados” in place of purchase or in response to the attempt. After a decline the released seat is available again.
+- **AC-F05-01 (R06, R08, R09)** Um participante autenticado pode comprar um ingresso pela vitrine e ver o evento, o status em português e o código em “Meus ingressos”. Uma compra com final `0001` aparece pendente e depois confirmada em até cinco segundos. A lista mostra apenas as compras desse participante.
+- **AC-F05-02 (R05, R07)** Enquanto pendentes e confirmados ocuparem todas as vagas, a vitrine exibe “Ingressos esgotados” no lugar da compra ou em resposta à tentativa. A recusa volta a liberar a vaga.
 
-### F06 · Partner API
+### F06 · API de parceiros
 
-- **AC-F06-01** The three routes require `X-Api-Key` with the README demo key. Missing or invalid keys return HTTP 401 and `{"error":"unauthorized"}` before other validation.
-- **AC-F06-02 (R02, R05)** `GET /api/partner/events` returns 200 and an array of published, non-cancelled events with string `id`, `name`, ISO date-time `startsAt`, integer `priceCents` and integer `availableSeats`.
-- **AC-F06-03 (R06, R07)** `POST /api/partner/events/{eventId}/purchases` takes JSON `buyerEmail` and a 16-digit `cardNumber`. After the key, errors are evaluated in order: invalid body → 422 `{"error":"invalid_request"}`; missing, draft or cancelled event → 404 `{"error":"event_not_available"}`; no capacity → 409 `{"error":"sold_out"}`. Success is 202 with string `ticketId`, unique `code` and `status:"pending"`. A partner ticket has no participant account association.
-- **AC-F06-04 (R09)** `GET /api/partner/tickets/{ticketId}` returns 200 for a ticket from either channel, with string `ticketId`, `code`, string `eventId`, API `status` and boolean `checkedIn`. Unknown tickets return 404 `{"error":"ticket_not_found"}`.
-- **AC-F06-05 (R07)** In two rounds on new events at capacity five, 30 simultaneous partner purchases yield exactly five responses 202 and 25 responses 409 in each round.
+- **AC-F06-01** As três rotas exigem `X-Api-Key` com a chave de demonstração do README. Chave ausente ou inválida retorna HTTP 401 e `{"error":"unauthorized"}` antes das demais verificações.
+- **AC-F06-02 (R02, R05)** `GET /api/partner/events` retorna 200 e uma lista de eventos publicados e não cancelados, com `id` textual, `name`, `startsAt` em formato ISO, `priceCents` inteiro e `availableSeats` inteiro.
+- **AC-F06-03 (R06, R07)** `POST /api/partner/events/{eventId}/purchases` recebe JSON com `buyerEmail` e `cardNumber` de 16 dígitos. Após a chave, a ordem é corpo inválido (422 `{"error":"invalid_request"}`), evento inexistente, em rascunho ou cancelado (404 `{"error":"event_not_available"}`) e falta de vagas (409 `{"error":"sold_out"}`). Sucesso retorna 202 com `ticketId` textual, `code` único e `status:"pending"`. O ingresso do parceiro fica sem vínculo a uma conta de participante.
+- **AC-F06-04 (R09)** `GET /api/partner/tickets/{ticketId}` retorna 200 para ingressos de qualquer canal, com `ticketId` textual, `code`, `eventId` textual, `status` da API e `checkedIn` booleano. Ingresso inexistente retorna 404 `{"error":"ticket_not_found"}`.
+- **AC-F06-05 (R07)** Em duas rodadas sobre eventos novos com lotação cinco, 30 compras simultâneas pela API produzem exatamente cinco respostas 202 e 25 respostas 409 em cada rodada.
 
-### F07 · Organizer operations
+### F07 · Operações do organizador
 
-- **AC-F07-01 (R04, R10, R13)** From the owned management page, check-in evaluates the following conditions in order. A missing code or code from another event yields “Ingresso inválido para este evento”. A cancelled event yields “Evento cancelado”. An unconfirmed ticket yields “Ingresso não confirmado”. A used ticket yields “Ingresso já utilizado”. Otherwise it records check-in and yields “Entrada liberada”. A cancelled event may show “Evento cancelado” in place of the form.
-- **AC-F07-02 (R04, R11, R13)** The owner can cancel a published event from its management page. It disappears from the storefront and partner list, refuses new purchases, and cannot be edited or republished. The ticket reconciliation deadline and terminal states match AC-F04-05.
-- **AC-F07-03 (R04, R12, R13)** The dashboard on the owned management page aggregates both channels. Confirmados counts confirmed tickets including those checked in. Pendentes counts pending tickets. Check-ins counts checked-in confirmed tickets. Vagas disponíveis follows R05. Receita sums the purchase-time prices of confirmed tickets. Estornados counts refunded tickets. Refunds and cancelled pending tickets contribute zero to revenue.
+- **AC-F07-01 (R04, R10, R13)** Na página de gestão, o check-in aplica a primeira condição verdadeira nesta ordem. Código inexistente ou de outro evento exibe “Ingresso inválido para este evento”. Evento cancelado exibe “Evento cancelado”. Ingresso sem confirmação exibe “Ingresso não confirmado”. Ingresso já usado exibe “Ingresso já utilizado”. Nos demais casos, registra o check-in e exibe “Entrada liberada”. Evento cancelado pode exibir “Evento cancelado” no lugar do formulário.
+- **AC-F07-02 (R04, R11, R13)** O proprietário pode cancelar um evento publicado pela página de gestão. O evento sai da vitrine e da lista de parceiros, recusa novas compras e não pode ser editado nem republicado. O prazo e os estados finais dos ingressos seguem AC-F04-05.
+- **AC-F07-03 (R04, R12, R13)** O painel da página de gestão agrega ambos os canais. Confirmados inclui os confirmados com check-in. Pendentes conta os pendentes. Check-ins conta apenas confirmados com check-in registrado. Vagas disponíveis segue R05. Receita soma o preço de compra dos confirmados. Estornados conta os estornados. Ingressos estornados ou cancelados não geram receita.
 
-### Cross-Feature Integration
+### Integração entre funcionalidades
 
-| Criterion | Dependency | Observable behavior | Contract owner |
+| Critério | Dependência | Comportamento observável | Responsável pelo contrato |
 | --- | --- | --- | --- |
-| XF-01 | F01 → F02 | Starting from a clean clone makes all three seeded accounts usable; restarting preserves valid logins. | F02 |
-| XF-02 | F02 → F03 | Organizer A creates an event. Organizer B, a participant and a signed-out visitor cannot see its organizer data from the management URL. | F03 |
-| XF-03 (R03, R05) | F03 → F04 | A draft rejects reservations, publication enables them, and the edit flow rejects a capacity below current occupancy while retaining prior purchase prices. | F04 |
-| XF-04 | F02 → F05 | A newly registered participant can buy, sign out, sign back in and see only their own tickets. | F05 |
-| XF-05 (R05, R07) | F04 → F05 | A pending reservation consumes the final storefront seat. Its simulated decline makes the purchase available again. | F05 |
-| XF-06 (R02) | F03 → F06 | A draft is absent from partner events and produces 404 on purchase. Publishing exposes the event and its current price in the list. | F06 |
-| XF-07 (R05–R09) | F04 → F06 | The partner routes read the shared availability and ticket state. Pending purchases occupy seats, declines free them and simultaneous purchases honor the exact capacity. | F06 |
-| XF-08 (R04, R10, R13) | F03 → F07 | The event's own URL exposes check-in, dashboard and cancellation only to its owner. A valid code from another event fails the check-in. | F07 |
-| XF-09 (R10–R12) | F04 → F07 | Tickets produced by the shared reservation flow count toward dashboard totals and can be checked in. Event cancellation refunds confirmed tickets, cancels pending tickets and neutralizes late gateway results. | F07 |
+| XF-01 | F01 → F02 | A subida de um clone limpo disponibiliza as três contas da carga inicial. O reinício preserva os acessos. | F02 |
+| XF-02 | F02 → F03 | O organizador A cria um evento. O organizador B, um participante e um visitante sem sessão não recebem os dados de gestão pela URL. | F03 |
+| XF-03 (R03, R05) | F03 → F04 | Rascunho recusa reservas e a publicação as permite. A edição rejeita reduzir a lotação abaixo da ocupação e preserva os preços das compras anteriores. | F04 |
+| XF-04 | F02 → F05 | O participante recém-cadastrado pode comprar, sair, entrar de novo e ver apenas seus ingressos. | F05 |
+| XF-05 (R05, R07) | F04 → F05 | A reserva pendente ocupa a última vaga da vitrine. A recusa simulada volta a disponibilizá-la para compra. | F05 |
+| XF-06 (R02) | F03 → F06 | O rascunho fica fora da lista de parceiros e retorna 404 na compra. Publicar o evento mostra seu preço vigente na lista. | F06 |
+| XF-07 (R05–R09) | F04 → F06 | As rotas de parceiros refletem a disponibilidade e o estado compartilhado dos ingressos. Pendentes ocupam vagas, recusas liberam vagas e compras simultâneas respeitam a lotação exata. | F06 |
+| XF-08 (R04, R10, R13) | F03 → F07 | A URL própria do evento disponibiliza check-in, painel e cancelamento apenas ao proprietário. Um código válido de outro evento é rejeitado no check-in. | F07 |
+| XF-09 (R10–R12) | F04 → F07 | Ingressos da reserva compartilhada aparecem no painel e podem passar pelo check-in. O cancelamento estorna confirmados, cancela pendentes e neutraliza respostas tardias do gateway. | F07 |
 
-### Integrated release
+### Entrega integrada
 
-- **REL-01** On integrated `main`, execute the brief's full evaluator flow from a clean clone. Verify partner sales count toward capacity, check-in, cancellation and the dashboard exactly as storefront sales do. Inspect the API and storefront after cancellation, query a storefront ticket through the API, reproduce R$ 350,00 revenue from two R$ 100,00 tickets and one R$ 150,00 ticket, then repeat the concurrent partner purchase check and confirm five confirmed tickets and zero seats in each new event.
-- **REL-02** Confirm every feature has a spec, plan and contract. Contracts map all feature criteria and the cross-feature criteria assigned in the table. The latest immutable report per feature passes every contract item and records date, evaluated SHA, tool, model and evidence. The progress file marks every feature done and points to its latest report.
-- **REL-03** The public GitHub repository contains the integrated result on `main`. PRs for the designated wave are merged and linked in the README. In each pair of PRs used to demonstrate parallel work, the first commit of each is earlier than the other's last.
-- **REL-04** The README documents setup, start/stop/gates, web and API addresses, demo credentials, partner key, artifact and PR links, stack rationale, concurrency control, asynchronous payment design and evaluator isolation.
+- **REL-01** Na `main` integrada, execute todo o fluxo do avaliador do brief a partir de um clone limpo. Verifique que as vendas da API contam para lotação, check-in, cancelamento e painel da mesma forma que as da vitrine. Confira a API e a vitrine após um cancelamento, consulte pela API um ingresso da vitrine, reproduza a receita de R$ 350,00 com dois ingressos de R$ 100,00 e um de R$ 150,00 e repita a rajada da API. Cada evento novo da rajada deve terminar com cinco confirmados e zero vagas.
+- **REL-02** Cada funcionalidade tem especificação, plano e contrato. Os contratos mapeiam todos os critérios da funcionalidade e os critérios de integração atribuídos na tabela. O relatório imutável mais recente de cada funcionalidade aprova todos os itens e inclui data, SHA avaliado, ferramenta, modelo e evidências. O arquivo de progresso registra todas como concluídas e aponta para os relatórios mais recentes.
+- **REL-03** O repositório público no GitHub contém tudo na `main`. Os PRs da onda paralela estão mesclados e vinculados no README. Em cada par de PRs usado para comprovar o paralelismo, o primeiro commit de cada PR antecede o último commit do outro.
+- **REL-04** O README documenta pré-requisitos, subida, parada, verificações, endereços web e da API, credenciais de demonstração, chave de parceiro, links dos artefatos e PRs e decisões sobre tecnologias, concorrência, pagamentos assíncronos e isolamento da avaliação.

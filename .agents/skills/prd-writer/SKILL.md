@@ -1,15 +1,15 @@
 ---
 name: prd-writer
-description: Turn a product brief or a scope revision into a PRD, dependency graph, execution waves, acceptance criteria, and feature progress file.
+description: Transforma requisitos de produto ou revisão de escopo em PRD, grafo de dependências, ondas, critérios de aceite e arquivo de progresso.
 ---
 
-# PRD Writer
+# Redação do PRD
 
-Adapted from VideoMax's PRD Writer.
+Adaptada da skill PRD Writer do VideoMax.
 
-1. Read the brief, project instructions and existing product artifacts. Summarize product, actors and scope. Ask one question at a time for material gaps the supplied brief cannot resolve. Confirm consequential assumptions before saving.
-2. Write `docs/PRD.md` with executive summary, problem and opportunity, audience, objectives, user stories, functionalities, out of scope, dependency graph and acceptance criteria. Assign sequential stable IDs `F01`, `F02`, etc. For each feature state what it provides and consumes. Identify owners of shared behavior and interfaces.
-3. Build a directed acyclic graph and topological waves. A feature's wave is one plus the highest dependency wave, or one when it has no dependencies. Include at least one wave with independent features that can ship concurrently. Use stable acceptance IDs and put each cross-feature criterion under the consuming feature's contract responsibility.
-4. Validate that every brief rule and deliverable has an observable acceptance criterion, every dependency has a cross-feature criterion, and the table, graph and waves agree.
-5. Write `docs/prd_progress.json` with schema_version, prd_path, generated_at and features keyed by PRD ID. Copy name, priority, wave and dependencies from the PRD. Initialize status to pending, cycles to zero, updated_at to current UTC, and failure_reason, report_path, started_at and completed_at to null. Preserve existing history on regeneration and mark removed IDs as removed. Read both outputs back and check their agreement.
-6. Report artifacts, rationale and decisions. Respect the project's checkpoint before doing specification work.
+1. Leia o brief, as instruções do projeto e os artefatos existentes. Resuma o produto, os perfis e o escopo. Faça uma pergunta por vez sobre lacunas relevantes e confirme premissas com impacto antes de gravar.
+2. Escreva `docs/PRD.md` em português do Brasil com resumo executivo, problema e oportunidade, público-alvo, objetivos, histórias de usuário, funcionalidades, fora de escopo, grafo de dependências e critérios de aceite. Atribua identificadores sequenciais estáveis, como `F01` e `F02`. Declare o que cada funcionalidade fornece e consome. Identifique quem responde pelos comportamentos e pelas interfaces compartilhadas.
+3. Monte um grafo dirigido acíclico e organize a execução em ondas. Cada funcionalidade fica uma onda após sua dependência mais tardia, ou na primeira onda quando não tiver dependências. Inclua pelo menos uma onda com duas funcionalidades independentes. Use identificadores estáveis para os critérios e atribua cada verificação de integração ao contrato de quem consome a interface.
+4. Valide que cada regra e entregável tem critério observável, cada dependência tem critério de integração e a tabela, o grafo e as ondas concordam.
+5. Grave `docs/prd_progress.json` com `schema_version`, `prd_path`, `generated_at` e `features` indexadas pelo identificador do PRD. Copie nome, prioridade, onda e dependências para `name`, `priority`, `wave` e `dependencies`. Inicialize `status` como `pending`, `cycles` como zero, `updated_at` com data UTC e `failure_reason`, `report_path`, `started_at` e `completed_at` com `null`. Preserve o histórico ao regenerar e marque identificadores removidos como `removed`. Releia os arquivos e verifique a consistência.
+6. Informe artefatos e decisões. Aguarde a autorização para iniciar a especificação.

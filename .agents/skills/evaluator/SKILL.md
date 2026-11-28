@@ -1,12 +1,12 @@
 ---
 name: evaluator
-description: Independently exercise each item in a feature behavior contract and create a timestamped report with evidence for the exact commit evaluated.
+description: Verifica de forma independente cada item do contrato e registra evidências para o commit exato em um relatório com data e hora.
 ---
 
-# Evaluator
+# Avaliação independente
 
-Adapted from VideoMax's Evaluator. Use [assertion patterns](references/assertion-patterns.md) and the [report template](references/report-template.md).
+Adaptada da skill Evaluator do VideoMax. Use os [padrões de verificação](references/assertion-patterns.md) e o [modelo de relatório](references/report-template.md).
 
-Run in a new Codex agent with empty inherited conversation or an independent session. Receive only the worktree, target SHA, docs paths and environment instructions. Verify HEAD and its clean state before running. Use isolated state and bring up the project by its documented commands. Verify prerequisites and gates, exercise every contract item, and capture concrete evidence using the surface named by the contract. Record unverified items as blocked or skipped with a reason. An all-pass verdict requires each contract item to pass.
+Execute em um novo agente Codex com contexto de conversa vazio ou em outra sessão independente. Receba apenas a árvore de trabalho, o SHA avaliado, os caminhos dos documentos e as instruções de ambiente. Confirme HEAD e a árvore de trabalho limpa antes da execução. Isole o estado e suba o projeto pelos comandos documentados. Verifique os pré-requisitos e as verificações de qualidade. Exercite cada item na superfície definida no contrato e registre evidências concretas. Itens não exercitados ficam bloqueados ou omitidos, com motivo. O contrato só é aprovado se todos os itens passarem.
 
-Write a new `eval-report-<UTC-timestamp>.md` in the feature directory. Include the date, full evaluated SHA, tool, model, per-item verdict and evidence, and derived Coverage Manifest verdicts. Request the actual model identifier from the coordinator if unavailable. Tear down the evaluation instance. Return the report path and summary. Existing reports are immutable. Hand off implementation defects without repairing the feature in this evaluation.
+Grave um novo `eval-report-<data-hora-UTC>.md` em português na pasta da funcionalidade. Inclua data, SHA completo, ferramenta, modelo, veredito e evidência por item e a conclusão por critério do mapa de cobertura. Se o identificador real do modelo estiver indisponível, solicite-o a quem coordena. Derrube o ambiente de avaliação e devolva o caminho do relatório e o resumo. Preserve os relatórios anteriores e encaminhe os defeitos sem corrigir a implementação durante a avaliação.

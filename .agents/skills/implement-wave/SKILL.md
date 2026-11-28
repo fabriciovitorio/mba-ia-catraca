@@ -1,13 +1,13 @@
 ---
 name: implement-wave
-description: Coordinate an approved PRD wave across Codex agents in isolated Git worktrees and maintain evidence of parallel implementation and PR integration.
+description: Coordena uma onda aprovada do PRD com agentes Codex em árvores de trabalho Git isoladas e registra evidências de paralelismo e integração por PR.
 ---
 
-# Implement Wave
+# Implementação de uma onda
 
-Codex adaptation of VideoMax's implement-and-evaluate-tmux workflow.
+Adaptação para Codex da skill `implement-and-evaluate-tmux` do VideoMax.
 
-1. Resolve the wave and require integration of predecessor features before starting. Inspect its contracts for overlap, agree on handoffs and assign shared-path ownership. Set up one branch and worktree per feature from the same verified base, with independent Compose project names and host ports.
-2. Delegate `$implement-and-evaluate` for separate features through Codex agents, within available slots. For the designated parallel wave, execute at least two simultaneously. Keep first and last implementation commit SHAs and timestamps for each feature. Use independent evaluator agents with empty inherited context.
-3. Reconcile progress centrally to avoid concurrent writes to the same entry. Verify contract results and overlapping commit intervals. After specific authorization, push and open PRs with the GitHub CLI. Record PR links and await human review and merge.
-4. After integration, exercise cross-feature criteria against main. Report gates, evidence, PRs and pending issues. Pause before starting the next wave.
+1. Identifique a onda e confirme a integração das dependências. Revise os contratos, combine as interfaces e atribua responsáveis pelos arquivos compartilhados. Prepare uma branch e uma árvore de trabalho por funcionalidade a partir da mesma base verificada, com nomes de projeto Compose e portas locais independentes.
+2. Delegue `$implement-and-evaluate` a agentes Codex separados, respeitando o limite de agentes ativos. Execute pelo menos duas funcionalidades simultaneamente na onda designada. Registre os SHAs e horários do primeiro e do último commit de implementação de cada uma. Use avaliadores independentes com contexto vazio.
+3. Consolide o progresso em um único ponto para evitar gravações simultâneas. Confira os contratos e a sobreposição dos intervalos de commits. Com autorização específica, faça push e abra os PRs pelo GitHub CLI. Registre os links e aguarde a revisão e o merge humanos.
+4. Após a integração, exercite na `main` os critérios entre funcionalidades. Informe verificações, evidências, PRs e pendências. Aguarde autorização antes da próxima onda.
