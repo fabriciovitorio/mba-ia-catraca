@@ -101,13 +101,13 @@
         "F03",
         "F04"
       ],
-      "status": "pending",
+      "status": "done",
       "cycles": 0,
       "failure_reason": null,
-      "report_path": null,
-      "started_at": null,
-      "updated_at": "2026-11-28T18:58:55Z",
-      "completed_at": null
+      "report_path": "docs/F07-operacoes-do-organizador/eval-report-2026-11-28T21-25-31Z.md",
+      "started_at": "2026-11-28T21:26:38Z",
+      "updated_at": "2026-11-28T21:26:38Z",
+      "completed_at": "2026-11-28T21:26:38Z"
     }
   },
   "especificacoes": {
