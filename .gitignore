@@ -1,0 +1,34 @@
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+.pytest_cache/
+.ruff_cache/
+.mypy_cache/
+
+# Variáveis de ambiente e credenciais
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+
+# IDE
+.vscode/
+.idea/
+
+# Logs e arquivos temporários
+*.log
+tmp/
+
+# Build
+dist/
+build/
+*.egg-info/
+
+# Cobertura de testes
+.coverage
+htmlcov/
+
+# Outros
+prompt.md
