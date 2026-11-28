@@ -14,11 +14,12 @@ const rotulos = { draft: 'Rascunho', published: 'Publicado', cancelled: 'Cancela
 
 export const areaEventos = '/organizador/eventos';
 
-export function vitrine(eventos: EventoPublico[]): string {
+export function vitrine(eventos: EventoPublico[], acao?: (evento: EventoPublico) => string): string {
   const lista = eventos.map((evento) => `<article>
     <h3>${escapar(evento.name)}</h3>
     <p><time datetime="${evento.starts_at.toISOString()}">${dataExibida.format(evento.starts_at)}</time></p>
     <p>${escapar(evento.location)} · ${moeda.format(evento.price_cents / 100)}</p>
+    ${acao?.(evento) ?? ''}
   </article>`).join('');
   return `<section><h2>Eventos</h2>${lista || '<p>Nenhum evento publicado.</p>'}</section>`;
 }

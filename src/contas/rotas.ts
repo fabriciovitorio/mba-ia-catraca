@@ -19,7 +19,7 @@ function formulario(resposta: FastifyReply, cadastro: boolean, csrf: string, men
   `);
 }
 
-export function registrarRotasContas(app: FastifyInstance, contas: Contas, conteudoVitrine?: () => Promise<string>): void {
+export function registrarRotasContas(app: FastifyInstance, contas: Contas, conteudoVitrine?: () => Promise<string>, comCompra = false): void {
   app.addContentTypeParser('application/x-www-form-urlencoded', { parseAs: 'string', bodyLimit: 8192 },
     (_requisicao, body, pronto) => pronto(null, new URLSearchParams(body.toString())),
   );
@@ -69,8 +69,9 @@ export function registrarRotasContas(app: FastifyInstance, contas: Contas, conte
     const csrf = tokenFormulario(req, res);
     const perfil = identidade.role === 'organizador' ? 'Organizador' : 'Participante';
     const gestao = conteudoVitrine && identidade.role === 'organizador' ? '<a href="/organizador/eventos">Meus eventos</a>' : '';
+    const compras = comCompra && identidade.role === 'participante' ? '<a href="/meus-ingressos">Meus ingressos</a>' : '';
     return renderizar(res, 'Catraca', `<p>${escapar(identidade.name)} · ${perfil}</p>
       <form method="post" action="/sair"><input type="hidden" name="csrf" value="${csrf}"><button>Sair</button></form>
-      ${gestao}${conteudo}`);
+      ${gestao}${compras}${conteudo}`);
   });
 }

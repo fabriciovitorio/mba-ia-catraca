@@ -1,3 +1,4 @@
+import { Ingressos } from './ingressos/ingressos.js';
 import { Eventos } from './eventos/eventos.js';
 import { Contas } from './contas/contas.js';
 import { criarAplicacao } from './app.js';
@@ -10,7 +11,7 @@ const app = criarAplicacao(async () => {
     ['gateway'],
   );
   return rows[0]?.valor;
-}, true, new Contas(pool), new Eventos(pool));
+}, true, new Contas(pool), new Eventos(pool), new Ingressos(pool));
 app.addHook('onClose', () => pool.end());
 
 async function encerrar(): Promise<void> {
