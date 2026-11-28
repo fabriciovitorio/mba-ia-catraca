@@ -47,3 +47,10 @@
 - Informe a branch e os commits realizados.
 - Informe eventuais pendências ou riscos.
 
+
+## Desenvolvimento orientado por especificações
+
+- Consulte `docs/PRD.md` para o escopo, as dependências, as waves e os critérios de aceite.
+- Consulte `docs/prd_progress.json` para o estado por feature e o relatório de avaliação mais recente.
+- Use as skills Codex em `.agents/skills/` para escrever o PRD e os contratos, implementar as features e avaliar cada contrato com um agente independente.
+- Registre o andamento ao concluir cada etapa e aguarde autorização antes de iniciar a próxima.

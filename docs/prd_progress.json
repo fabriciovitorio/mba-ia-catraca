@@ -1,0 +1,113 @@
+{
+  "schema_version": 1,
+  "prd_path": "docs/PRD.md",
+  "generated_at": "2026-11-28T18:58:55Z",
+  "features": {
+    "F01": {
+      "name": "Local harness",
+      "priority": 1,
+      "wave": 1,
+      "dependencies": [],
+      "status": "pending",
+      "cycles": 0,
+      "failure_reason": null,
+      "report_path": null,
+      "started_at": null,
+      "updated_at": "2026-11-28T18:58:55Z",
+      "completed_at": null
+    },
+    "F02": {
+      "name": "Accounts and sessions",
+      "priority": 1,
+      "wave": 2,
+      "dependencies": [
+        "F01"
+      ],
+      "status": "pending",
+      "cycles": 0,
+      "failure_reason": null,
+      "report_path": null,
+      "started_at": null,
+      "updated_at": "2026-11-28T18:58:55Z",
+      "completed_at": null
+    },
+    "F03": {
+      "name": "Event management and storefront",
+      "priority": 1,
+      "wave": 3,
+      "dependencies": [
+        "F02"
+      ],
+      "status": "pending",
+      "cycles": 0,
+      "failure_reason": null,
+      "report_path": null,
+      "started_at": null,
+      "updated_at": "2026-11-28T18:58:55Z",
+      "completed_at": null
+    },
+    "F04": {
+      "name": "Ticketing and payments",
+      "priority": 1,
+      "wave": 4,
+      "dependencies": [
+        "F03"
+      ],
+      "status": "pending",
+      "cycles": 0,
+      "failure_reason": null,
+      "report_path": null,
+      "started_at": null,
+      "updated_at": "2026-11-28T18:58:55Z",
+      "completed_at": null
+    },
+    "F05": {
+      "name": "Storefront checkout and personal tickets",
+      "priority": 1,
+      "wave": 5,
+      "dependencies": [
+        "F02",
+        "F04"
+      ],
+      "status": "pending",
+      "cycles": 0,
+      "failure_reason": null,
+      "report_path": null,
+      "started_at": null,
+      "updated_at": "2026-11-28T18:58:55Z",
+      "completed_at": null
+    },
+    "F06": {
+      "name": "Partner API",
+      "priority": 1,
+      "wave": 5,
+      "dependencies": [
+        "F03",
+        "F04"
+      ],
+      "status": "pending",
+      "cycles": 0,
+      "failure_reason": null,
+      "report_path": null,
+      "started_at": null,
+      "updated_at": "2026-11-28T18:58:55Z",
+      "completed_at": null
+    },
+    "F07": {
+      "name": "Organizer operations",
+      "priority": 1,
+      "wave": 5,
+      "dependencies": [
+        "F03",
+        "F04"
+      ],
+      "status": "pending",
+      "cycles": 0,
+      "failure_reason": null,
+      "report_path": null,
+      "started_at": null,
+      "updated_at": "2026-11-28T18:58:55Z",
+      "completed_at": null
+    }
+  }
+}
