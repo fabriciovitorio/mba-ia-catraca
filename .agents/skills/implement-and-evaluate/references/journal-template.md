@@ -1,6 +1,6 @@
 # Modelo de diário de implementação e avaliação
 
-Estrutura adaptada do VideoMax. Um diário identifica a execução e relaciona os commits e relatórios imutáveis. Atualize seu conteúdo conforme cada ciclo termina.
+Um diário identifica a execução e relaciona os commits e relatórios imutáveis. Atualize seu conteúdo conforme cada ciclo termina.
 
 ## Identificação da execução
 

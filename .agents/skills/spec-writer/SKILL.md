@@ -5,7 +5,7 @@ description: Gera em português a especificação técnica, o plano em etapas e 
 
 # Redação de especificações
 
-Adaptada da skill Spec Writer do VideoMax. Leia o [modelo de especificação e plano](references/feature-template.md) e o [modelo de contrato](references/contract-template.md).
+Leia o [modelo de especificação e plano](references/feature-template.md) e o [modelo de contrato](references/contract-template.md).
 
 1. Identifique as funcionalidades e suas dependências diretas e transitivas no PRD e no progresso. Inspecione as interfaces entregues pelas dependências e o código relevante. Consulte o usuário sobre decisões com impacto ainda em aberto e registre as premissas acordadas.
 2. Escreva `spec.md` com escopo, arquitetura, responsabilidades, interfaces, dados e estratégia de testes. Escreva `plan.md` com etapas numeradas, entregas e verificações. Grave os dois arquivos junto a `contract.md` em `docs/FNN-nome-da-funcionalidade/`.

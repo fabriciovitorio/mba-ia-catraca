@@ -5,7 +5,7 @@ description: Coordena implementação, avaliação independente do contrato e co
 
 # Implementação e avaliação
 
-Adaptada da skill Implement and Evaluate do VideoMax. Use o [modelo de diário](references/journal-template.md) para o histórico da execução.
+Use o [modelo de diário](references/journal-template.md) para o histórico da execução.
 
 1. Confirme a funcionalidade, a entrega das dependências, a branch, a etapa autorizada e a árvore de trabalho. Atribua a primeira implementação a `$implement-feature`.
 2. Abra um agente Codex independente com `fork_turns="none"` para executar `$evaluator` no SHA resultante. Forneça caminhos e requisitos do ambiente. A conversa da implementação fica fora do contexto da avaliação. Faça um commit separado para o novo relatório.

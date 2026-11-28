@@ -1,6 +1,6 @@
 # Modelo de especificação e plano
 
-Estrutura adaptada do VideoMax. Ajuste o nível de detalhe à complexidade da funcionalidade. Registre as decisões suficientes para que a implementação e a integração possam ser feitas em árvores de trabalho separadas.
+Ajuste o nível de detalhe à complexidade da funcionalidade. Registre as decisões suficientes para que a implementação e a integração possam ser feitas em árvores de trabalho separadas.
 
 ## Especificação técnica
 

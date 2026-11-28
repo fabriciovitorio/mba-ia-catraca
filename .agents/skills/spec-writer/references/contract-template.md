@@ -1,6 +1,6 @@
 # Modelo de contrato de comportamento
 
-Estrutura adaptada do VideoMax. Grave o contrato em `docs/FNN-nome-da-funcionalidade/contract.md`. Descreva o comportamento observado e mantenha as tarefas internas de implementação na especificação e no plano.
+Grave o contrato em `docs/FNN-nome-da-funcionalidade/contract.md`. Descreva o comportamento observado e mantenha as tarefas internas de implementação na especificação e no plano.
 
 ## Estrutura do documento
 

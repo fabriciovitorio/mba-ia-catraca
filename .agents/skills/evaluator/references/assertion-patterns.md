@@ -1,6 +1,6 @@
 # Padrões de verificação
 
-Referência adaptada do VideoMax. Observe o comportamento pela superfície indicada no contrato. Empregue um comando verificável, capture a evidência relevante e registre o valor esperado, o observado e o veredito. Use dados isolados e retire credenciais das evidências.
+Observe o comportamento pela superfície indicada no contrato. Empregue um comando verificável, capture a evidência relevante e registre o valor esperado, o observado e o veredito. Use dados isolados e retire credenciais das evidências.
 
 | Superfície | Como observar |
 | --- | --- |

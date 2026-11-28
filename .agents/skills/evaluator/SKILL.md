@@ -5,7 +5,7 @@ description: Verifica de forma independente cada item do contrato e registra evi
 
 # Avaliação independente
 
-Adaptada da skill Evaluator do VideoMax. Use os [padrões de verificação](references/assertion-patterns.md) e o [modelo de relatório](references/report-template.md).
+Use os [padrões de verificação](references/assertion-patterns.md) e o [modelo de relatório](references/report-template.md).
 
 Execute em um novo agente Codex com contexto de conversa vazio ou em outra sessão independente. Receba apenas a árvore de trabalho, o SHA avaliado, os caminhos dos documentos e as instruções de ambiente. Confirme HEAD e a árvore de trabalho limpa antes da execução. Isole o estado e suba o projeto pelos comandos documentados. Verifique os pré-requisitos e as verificações de qualidade. Exercite cada item na superfície definida no contrato e registre evidências concretas. Itens não exercitados ficam bloqueados ou omitidos, com motivo. O contrato só é aprovado se todos os itens passarem.
 

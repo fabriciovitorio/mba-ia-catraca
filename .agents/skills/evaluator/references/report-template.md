@@ -1,6 +1,6 @@
 # Modelo de relatório de avaliação independente
 
-Estrutura adaptada do VideoMax. Crie um novo arquivo `eval-report-<data-hora-UTC>.md` para cada execução. Preserve os arquivos já registrados em commits.
+Crie um novo arquivo `eval-report-<data-hora-UTC>.md` para cada execução. Preserve os arquivos já registrados em commits.
 
 ## Cabeçalho obrigatório
 
