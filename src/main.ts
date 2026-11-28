@@ -3,6 +3,7 @@ import { Eventos } from './eventos/eventos.js';
 import { Contas } from './contas/contas.js';
 import { criarAplicacao } from './app.js';
 import { criarPool } from './db/pool.js';
+import { chaveParceiroDemonstracao, registrarRotasParceiros } from './parceiros/rotas.js';
 
 const pool = criarPool();
 const app = criarAplicacao(async () => {
@@ -13,6 +14,7 @@ const app = criarAplicacao(async () => {
   return rows[0]?.valor;
 }, true, new Contas(pool), new Eventos(pool), new Ingressos(pool));
 app.addHook('onClose', () => pool.end());
+registrarRotasParceiros(app, pool, new Ingressos(pool), process.env.PARTNER_API_KEY || chaveParceiroDemonstracao);
 
 async function encerrar(): Promise<void> {
   try {

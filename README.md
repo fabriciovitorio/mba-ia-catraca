@@ -45,3 +45,17 @@ A compra registra um ingresso pendente e uma tarefa de pagamento na mesma transa
 O serviço `worker` processa tarefas persistidas. A configuração padrão usa respostas após 3 ou 35 segundos, conforme o final do cartão. Um reinício retoma tarefas pendentes e resultados tardios preservam os estados de ingressos em eventos cancelados. O número do cartão não é armazenado.
 
 `./scripts/gates.sh` inclui os testes de integração em `tests/ingressos.test.ts`. Eles exercitam as interfaces da F04 em PostgreSQL e iniciam o worker real para verificar os prazos. Essa parte do gate leva cerca de 35 segundos. A compra pela vitrine, a API de parceiros e a ação de cancelamento na gestão serão expostas pelas funcionalidades da próxima onda.
+
+## API de parceiros
+
+Use a origem da aplicação (por padrão, `http://localhost:3000`) e a chave pública de demonstração `catraca-parceiro-demo` no cabeçalho `X-Api-Key`.
+
+| Método | Caminho | Resultado |
+| --- | --- | --- |
+| GET | `/api/partner/events` | Eventos publicados com preço em centavos e vagas disponíveis. |
+| POST | `/api/partner/events/{eventId}/purchases` | Reserva pendente. Envie JSON com `buyerEmail` e `cardNumber`. |
+| GET | `/api/partner/tickets/{ticketId}` | Situação do ingresso de qualquer canal e indicador de check-in. |
+
+```sh
+curl -H 'X-Api-Key: catraca-parceiro-demo' http://localhost:3000/api/partner/events
+```
