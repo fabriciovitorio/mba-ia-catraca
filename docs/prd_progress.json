@@ -8,13 +8,13 @@
       "priority": 1,
       "wave": 1,
       "dependencies": [],
-      "status": "implemented",
+      "status": "done",
       "cycles": 0,
       "failure_reason": null,
-      "report_path": null,
+      "report_path": "docs/F01-infraestrutura-local/eval-report-2026-11-28T19-21-10Z.md",
       "started_at": "2026-11-28T19:18:50Z",
-      "updated_at": "2026-11-28T19:18:50Z",
-      "completed_at": null
+      "updated_at": "2026-11-28T19:22:21Z",
+      "completed_at": "2026-11-28T19:22:21Z"
     },
     "F02": {
       "name": "Contas e sessões",
