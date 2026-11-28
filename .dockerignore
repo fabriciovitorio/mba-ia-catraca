@@ -1,0 +1,8 @@
+.git
+.agents
+docs
+node_modules
+dist
+.env
+.env.*
+prompt.md

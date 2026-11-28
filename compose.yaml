@@ -1,0 +1,44 @@
+x-app: &app
+  image: catraca-app:${COMPOSE_PROJECT_NAME}
+  environment:
+    DATABASE_URL: postgres://catraca:catraca-local@db:5432/catraca
+
+services:
+  db:
+    image: postgres:17@sha256:d74eeac9a635390a49bc21bd49fccd973de707e2a53a76ac49b552b8712ec46f
+    environment:
+      POSTGRES_USER: catraca
+      POSTGRES_PASSWORD: catraca-local
+      POSTGRES_DB: catraca
+    volumes:
+      - dados:/var/lib/postgresql/data
+    healthcheck:
+      test: [CMD-SHELL, 'pg_isready -h 127.0.0.1 -U "$$POSTGRES_USER" -d "$$POSTGRES_DB"']
+      interval: 2s
+      timeout: 3s
+      retries: 20
+
+  preparar:
+    <<: *app
+    pull_policy: never
+    command: [sh, -ec, "node dist/src/db/migrate.js && node dist/src/db/seed.js"]
+    depends_on:
+      db:
+        condition: service_healthy
+
+  app:
+    <<: *app
+    build: .
+    ports:
+      - '127.0.0.1:${CATRACA_PORT:-3000}:3000'
+    depends_on:
+      preparar:
+        condition: service_completed_successfully
+    healthcheck:
+      test: [CMD, node, -e, "fetch('http://127.0.0.1:3000/health').then(r => process.exit(r.ok ? 0 : 1)).catch(() => process.exit(1))"]
+      interval: 2s
+      timeout: 3s
+      retries: 20
+
+volumes:
+  dados:
