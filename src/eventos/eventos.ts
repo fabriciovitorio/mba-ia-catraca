@@ -1,3 +1,5 @@
+import { emTransacao } from '../db/transacao.js';
+import { contarOcupados } from '../ingressos/ocupacao.js';
 import { randomUUID } from 'node:crypto';
 import type { Pool } from 'pg';
 import { fusoEventos, type DadosEvento } from './dados.js';
@@ -15,7 +17,7 @@ export type Evento = EventoPublico & {
   status: 'draft' | 'published' | 'cancelled';
 };
 
-type ResultadoEdicao = 'salvo' | 'inicio-invalido' | 'indisponivel';
+type ResultadoEdicao = 'salvo' | 'inicio-invalido' | 'indisponivel' | 'lotacao-insuficiente';
 
 const uuid = /^[a-f0-9]{8}(?:-[a-f0-9]{4}){3}-[a-f0-9]{12}$/i;
 const camposPublicos = 'id, name, starts_at, location, price_cents';
@@ -59,17 +61,13 @@ export class Eventos {
 
   async editar(id: string, organizador: string, dados: DadosEvento): Promise<ResultadoEdicao> {
     if (!uuid.test(id)) return 'indisponivel';
-    const cliente = await this.banco.connect();
-    try {
-      await cliente.query('BEGIN');
+    return emTransacao(this.banco, async (cliente) => {
       const evento = await cliente.query(
         "SELECT id FROM events WHERE id = $1 AND organizer_id = $2 AND status <> 'cancelled' FOR UPDATE",
         [id, organizador],
       );
-      if (!evento.rowCount) {
-        await cliente.query('COMMIT');
-        return 'indisponivel';
-      }
+      if (!evento.rowCount) return 'indisponivel';
+      if (await contarOcupados(cliente, id) > dados.lotacao) return 'lotacao-insuficiente';
 
       const { rowCount } = await cliente.query(
         `UPDATE events SET name = $2, starts_at = $3::timestamp AT TIME ZONE $4,
@@ -77,14 +75,8 @@ export class Eventos {
          WHERE id = $1 AND ($3::timestamp AT TIME ZONE $4) > clock_timestamp()`,
         [id, dados.nome, dados.inicio, fusoEventos, dados.local, dados.lotacao, dados.precoCentavos],
       );
-      await cliente.query('COMMIT');
       return rowCount === 1 ? 'salvo' : 'inicio-invalido';
-    } catch (erro) {
-      await cliente.query('ROLLBACK');
-      throw erro;
-    } finally {
-      cliente.release();
-    }
+    });
   }
 
   async publicar(id: string, organizador: string): Promise<boolean> {

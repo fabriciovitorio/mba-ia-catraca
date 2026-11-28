@@ -40,5 +40,13 @@ services:
       timeout: 3s
       retries: 20
 
+  worker:
+    <<: *app
+    pull_policy: never
+    command: [node, dist/src/worker.js]
+    depends_on:
+      preparar:
+        condition: service_completed_successfully
+
 volumes:
   dados:
