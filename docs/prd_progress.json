@@ -23,13 +23,13 @@
       "dependencies": [
         "F01"
       ],
-      "status": "implemented",
-      "cycles": 0,
+      "status": "done",
+      "cycles": 1,
       "failure_reason": null,
-      "report_path": null,
+      "report_path": "docs/F02-contas-e-sessoes/eval-report-2026-11-28T19-38-47Z.md",
       "started_at": "2026-11-28T19:29:50Z",
-      "updated_at": "2026-11-28T19:29:50Z",
-      "completed_at": null
+      "updated_at": "2026-11-28T19:39:04Z",
+      "completed_at": "2026-11-28T19:39:04Z"
     },
     "F03": {
       "name": "Gestão de eventos e vitrine",
