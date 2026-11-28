@@ -6,5 +6,13 @@ export function criarPool(): Pool {
     throw new Error('DATABASE_URL é necessária para conectar ao PostgreSQL.');
   }
 
-  return new Pool({ connectionString, connectionTimeoutMillis: 2000 });
+  const pool = new Pool({ connectionString, connectionTimeoutMillis: 2000 });
+  pool.on('error', (erro) => {
+    console.error(JSON.stringify({
+      nivel: 'erro',
+      mensagem: 'Conexão ociosa com o PostgreSQL foi encerrada.',
+      tipo: erro.name,
+    }));
+  });
+  return pool;
 }
