@@ -64,6 +64,9 @@ export function registrarRotasEventos(app: FastifyInstance, contas: Contas, even
     const resultado = await eventos.editar(evento.id, identidade.id, dados);
     if (resultado === 'indisponivel') return indisponivel(res);
     if (resultado === 'inicio-invalido') return paginaFormulario(req, res, evento, campos, inicioInvalido);
+    if (resultado === 'lotacao-insuficiente') {
+      return paginaFormulario(req, res, evento, campos, 'A lotação não pode ser menor que as vagas ocupadas.');
+    }
     return res.redirect(`${areaEventos}/${evento.id}`, 303);
   });
 

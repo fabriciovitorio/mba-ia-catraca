@@ -37,3 +37,11 @@ A carga inicial cria as contas abaixo para uso local. A entrada fica em `/entrar
 ## Gestão de eventos
 
 Entre com uma conta de organizador e abra **Meus eventos**. Crie um rascunho preenchendo a data e a hora no horário de Brasília. A página de gestão tem um endereço próprio e permite ajustar os dados e publicar. A vitrine em `/` lista os eventos publicados.
+
+## Núcleo de ingressos e pagamentos
+
+A compra registra um ingresso pendente e uma tarefa de pagamento na mesma transação. Compras, alterações de lotação e cancelamentos disputam o mesmo bloqueio de linha por evento no PostgreSQL. Após obter o bloqueio, a compra conta pendentes e confirmados antes de decidir se há vaga.
+
+O serviço `worker` processa tarefas persistidas. A configuração padrão usa respostas após 3 ou 35 segundos, conforme o final do cartão. Um reinício retoma tarefas pendentes e resultados tardios preservam os estados de ingressos em eventos cancelados. O número do cartão não é armazenado.
+
+`./scripts/gates.sh` inclui os testes de integração em `tests/ingressos.test.ts`. Eles exercitam as interfaces da F04 em PostgreSQL e iniciam o worker real para verificar os prazos. Essa parte do gate leva cerca de 35 segundos. A compra pela vitrine, a API de parceiros e a ação de cancelamento na gestão serão expostas pelas funcionalidades da próxima onda.
