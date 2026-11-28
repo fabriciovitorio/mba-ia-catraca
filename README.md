@@ -23,3 +23,13 @@ Para rodar duas cópias, use um `COMPOSE_PROJECT_NAME` único e um `CATRACA_PORT
 - [PRD, dependências e critérios de aceite](docs/PRD.md)
 - [Progresso, caminhos das especificações e relatórios mais recentes](docs/prd_progress.json)
 - [Contrato da infraestrutura local](docs/F01-infraestrutura-local/contract.md)
+
+## Contas de demonstração
+
+A carga inicial cria as contas abaixo para uso local. A entrada fica em `/entrar` e o cadastro de novos participantes fica em `/cadastro`.
+
+| Perfil | E-mail | Senha pública de demonstração |
+| --- | --- | --- |
+| Organizador A | `organizador.a@catraca.test` | `DemoCatracaA2026` |
+| Organizador B | `organizador.b@catraca.test` | `DemoCatracaB2026` |
+| Participante | `participante@catraca.test` | `DemoCatracaP2026` |
