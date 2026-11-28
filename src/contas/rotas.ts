@@ -1,16 +1,7 @@
+import { escapar, renderizar } from '../html.js';
 import type { FastifyInstance, FastifyReply } from 'fastify';
 import { duracaoSessao, type Contas } from './contas.js';
 import { cookieToken, definirCookie, tokenFormulario, verificarFormulario } from './web.js';
-
-function renderizar(resposta: FastifyReply, titulo: string, conteudo: string): FastifyReply {
-  return resposta.header('Cache-Control', 'no-store').type('text/html; charset=utf-8').send(
-    `<!doctype html><html lang="pt-BR"><meta charset="utf-8"><title>${titulo} · Catraca</title><main><h1>${titulo}</h1>${conteudo}</main></html>`,
-  );
-}
-
-function escapar(texto: string): string {
-  return texto.replaceAll('&', '&amp;').replaceAll('<', '&lt;').replaceAll('>', '&gt;');
-}
 
 function formulario(resposta: FastifyReply, cadastro: boolean, csrf: string, mensagem = ''): FastifyReply {
   const titulo = cadastro ? 'Criar conta' : 'Entrar';
@@ -28,7 +19,7 @@ function formulario(resposta: FastifyReply, cadastro: boolean, csrf: string, men
   `);
 }
 
-export function registrarRotasContas(app: FastifyInstance, contas: Contas): void {
+export function registrarRotasContas(app: FastifyInstance, contas: Contas, conteudoVitrine?: () => Promise<string>): void {
   app.addContentTypeParser('application/x-www-form-urlencoded', { parseAs: 'string', bodyLimit: 8192 },
     (_requisicao, body, pronto) => pronto(null, new URLSearchParams(body.toString())),
   );
@@ -73,10 +64,13 @@ export function registrarRotasContas(app: FastifyInstance, contas: Contas): void
   });
   app.get('/', async (req, res) => {
     const identidade = await contas.identificarSessao(cookieToken(req, 'catraca_sid'));
-    if (!identidade) return renderizar(res, 'Catraca', '<nav><a href="/cadastro">Criar conta</a> <a href="/entrar">Entrar</a></nav>');
+    const conteudo = await conteudoVitrine?.() ?? '';
+    if (!identidade) return renderizar(res, 'Catraca', `<nav><a href="/cadastro">Criar conta</a> <a href="/entrar">Entrar</a></nav>${conteudo}`);
     const csrf = tokenFormulario(req, res);
     const perfil = identidade.role === 'organizador' ? 'Organizador' : 'Participante';
+    const gestao = conteudoVitrine && identidade.role === 'organizador' ? '<a href="/organizador/eventos">Meus eventos</a>' : '';
     return renderizar(res, 'Catraca', `<p>${escapar(identidade.name)} · ${perfil}</p>
-      <form method="post" action="/sair"><input type="hidden" name="csrf" value="${csrf}"><button>Sair</button></form>`);
+      <form method="post" action="/sair"><input type="hidden" name="csrf" value="${csrf}"><button>Sair</button></form>
+      ${gestao}${conteudo}`);
   });
 }

@@ -33,3 +33,7 @@ A carga inicial cria as contas abaixo para uso local. A entrada fica em `/entrar
 | Organizador A | `organizador.a@catraca.test` | `DemoCatracaA2026` |
 | Organizador B | `organizador.b@catraca.test` | `DemoCatracaB2026` |
 | Participante | `participante@catraca.test` | `DemoCatracaP2026` |
+
+## Gestão de eventos
+
+Entre com uma conta de organizador e abra **Meus eventos**. Crie um rascunho preenchendo a data e a hora no horário de Brasília. A página de gestão tem um endereço próprio e permite ajustar os dados e publicar. A vitrine em `/` lista os eventos publicados.

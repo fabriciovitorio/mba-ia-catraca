@@ -38,13 +38,13 @@
       "dependencies": [
         "F02"
       ],
-      "status": "pending",
+      "status": "done",
       "cycles": 0,
       "failure_reason": null,
-      "report_path": null,
-      "started_at": null,
-      "updated_at": "2026-11-28T18:58:55Z",
-      "completed_at": null
+      "report_path": "docs/F03-gestao-de-eventos-e-vitrine/eval-report-2026-11-28T19-49-09Z.md",
+      "started_at": "2026-11-28T19:46:42Z",
+      "updated_at": "2026-11-28T19:50:07Z",
+      "completed_at": "2026-11-28T19:50:07Z"
     },
     "F04": {
       "name": "Ingressos e pagamentos",
