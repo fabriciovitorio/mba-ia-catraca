@@ -1,9 +1,9 @@
 import { Ingressos } from './ingressos/ingressos.js';
-import { chaveParceiroDemonstracao, registrarRotasParceiros } from './parceiros/rotas.js';
 import { Eventos } from './eventos/eventos.js';
 import { Contas } from './contas/contas.js';
 import { criarAplicacao } from './app.js';
 import { criarPool } from './db/pool.js';
+import { chaveParceiroDemonstracao, registrarRotasParceiros } from './parceiros/rotas.js';
 
 const pool = criarPool();
 const app = criarAplicacao(async () => {
