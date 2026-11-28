@@ -1,0 +1,150 @@
+{
+  "schema_version": 1,
+  "prd_path": "docs/PRD.md",
+  "generated_at": "2026-11-28T18:58:55Z",
+  "features": {
+    "F01": {
+      "name": "Infraestrutura local",
+      "priority": 1,
+      "wave": 1,
+      "dependencies": [],
+      "status": "done",
+      "cycles": 0,
+      "failure_reason": null,
+      "report_path": "docs/F01-infraestrutura-local/eval-report-2026-11-28T19-21-10Z.md",
+      "started_at": "2026-11-28T19:18:50Z",
+      "updated_at": "2026-11-28T19:22:21Z",
+      "completed_at": "2026-11-28T19:22:21Z"
+    },
+    "F02": {
+      "name": "Contas e sessões",
+      "priority": 1,
+      "wave": 2,
+      "dependencies": [
+        "F01"
+      ],
+      "status": "pending",
+      "cycles": 0,
+      "failure_reason": null,
+      "report_path": null,
+      "started_at": null,
+      "updated_at": "2026-11-28T18:58:55Z",
+      "completed_at": null
+    },
+    "F03": {
+      "name": "Gestão de eventos e vitrine",
+      "priority": 1,
+      "wave": 3,
+      "dependencies": [
+        "F02"
+      ],
+      "status": "pending",
+      "cycles": 0,
+      "failure_reason": null,
+      "report_path": null,
+      "started_at": null,
+      "updated_at": "2026-11-28T18:58:55Z",
+      "completed_at": null
+    },
+    "F04": {
+      "name": "Ingressos e pagamentos",
+      "priority": 1,
+      "wave": 4,
+      "dependencies": [
+        "F03"
+      ],
+      "status": "pending",
+      "cycles": 0,
+      "failure_reason": null,
+      "report_path": null,
+      "started_at": null,
+      "updated_at": "2026-11-28T18:58:55Z",
+      "completed_at": null
+    },
+    "F05": {
+      "name": "Compra pela vitrine e meus ingressos",
+      "priority": 1,
+      "wave": 5,
+      "dependencies": [
+        "F02",
+        "F04"
+      ],
+      "status": "pending",
+      "cycles": 0,
+      "failure_reason": null,
+      "report_path": null,
+      "started_at": null,
+      "updated_at": "2026-11-28T18:58:55Z",
+      "completed_at": null
+    },
+    "F06": {
+      "name": "API de parceiros",
+      "priority": 1,
+      "wave": 5,
+      "dependencies": [
+        "F03",
+        "F04"
+      ],
+      "status": "pending",
+      "cycles": 0,
+      "failure_reason": null,
+      "report_path": null,
+      "started_at": null,
+      "updated_at": "2026-11-28T18:58:55Z",
+      "completed_at": null
+    },
+    "F07": {
+      "name": "Operações do organizador",
+      "priority": 1,
+      "wave": 5,
+      "dependencies": [
+        "F03",
+        "F04"
+      ],
+      "status": "pending",
+      "cycles": 0,
+      "failure_reason": null,
+      "report_path": null,
+      "started_at": null,
+      "updated_at": "2026-11-28T18:58:55Z",
+      "completed_at": null
+    }
+  },
+  "especificacoes": {
+    "F01": {
+      "spec": "docs/F01-infraestrutura-local/spec.md",
+      "plan": "docs/F01-infraestrutura-local/plan.md",
+      "contract": "docs/F01-infraestrutura-local/contract.md"
+    },
+    "F02": {
+      "spec": "docs/F02-contas-e-sessoes/spec.md",
+      "plan": "docs/F02-contas-e-sessoes/plan.md",
+      "contract": "docs/F02-contas-e-sessoes/contract.md"
+    },
+    "F03": {
+      "spec": "docs/F03-gestao-de-eventos-e-vitrine/spec.md",
+      "plan": "docs/F03-gestao-de-eventos-e-vitrine/plan.md",
+      "contract": "docs/F03-gestao-de-eventos-e-vitrine/contract.md"
+    },
+    "F04": {
+      "spec": "docs/F04-ingressos-e-pagamentos/spec.md",
+      "plan": "docs/F04-ingressos-e-pagamentos/plan.md",
+      "contract": "docs/F04-ingressos-e-pagamentos/contract.md"
+    },
+    "F05": {
+      "spec": "docs/F05-compra-pela-vitrine/spec.md",
+      "plan": "docs/F05-compra-pela-vitrine/plan.md",
+      "contract": "docs/F05-compra-pela-vitrine/contract.md"
+    },
+    "F06": {
+      "spec": "docs/F06-api-de-parceiros/spec.md",
+      "plan": "docs/F06-api-de-parceiros/plan.md",
+      "contract": "docs/F06-api-de-parceiros/contract.md"
+    },
+    "F07": {
+      "spec": "docs/F07-operacoes-do-organizador/spec.md",
+      "plan": "docs/F07-operacoes-do-organizador/plan.md",
+      "contract": "docs/F07-operacoes-do-organizador/contract.md"
+    }
+  }
+}

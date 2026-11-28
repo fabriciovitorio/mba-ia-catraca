@@ -47,3 +47,19 @@
 - Informe a branch e os commits realizados.
 - Informe eventuais pendências ou riscos.
 
+
+## Desenvolvimento orientado por especificações
+
+- Consulte `docs/PRD.md` para o escopo, as dependências, as ondas e os critérios de aceite.
+- Consulte `docs/prd_progress.json` para o estado por funcionalidade e o relatório de avaliação mais recente.
+- Use as skills Codex em `.agents/skills/` para escrever o PRD e os contratos, implementar as funcionalidades e avaliar cada contrato com um agente independente.
+- Registre o andamento ao concluir cada etapa e aguarde autorização antes de iniciar a próxima.
+- Escreva documentação, especificações, planos, contratos, relatórios, instruções das skills e textos da interface em português do Brasil. Preserve os nomes técnicos, os identificadores e os valores públicos exigidos pelos contratos.
+
+## Comandos do ambiente
+
+- `./scripts/up.sh` sobe a aplicação, aplica migrações e roda a carga inicial.
+- `./scripts/seed.sh` repete a carga inicial.
+- `./scripts/gates.sh` roda lint, compilação e testes automatizados em um projeto Compose isolado.
+- `./scripts/down.sh` derruba os serviços e mantém o volume local.
+- Use a seção [Artefatos do README](README.md#artefatos) para navegar pela documentação e pelos contratos.

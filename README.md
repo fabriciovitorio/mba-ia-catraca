@@ -1,1 +1,25 @@
-# mba-ia-catraca
+# Catraca
+
+Plataforma local de eventos e ingressos. A infraestrutura inicial disponibiliza a página do projeto, o banco de dados e a verificação de saúde.
+
+## Como rodar
+
+Pré-requisitos: Git, Docker em execução e Docker Compose com suporte a `up --wait`. A primeira execução baixa as imagens e dependências. Node.js e PostgreSQL rodam nos contêineres.
+
+| Ação | Comando |
+| --- | --- |
+| Subir o ambiente, migrar o banco e carregar os dados iniciais | `./scripts/up.sh` |
+| Reexecutar a carga inicial | `./scripts/seed.sh` |
+| Rodar lint, compilação e testes automatizados em ambiente isolado | `./scripts/gates.sh` |
+| Derrubar o ambiente, preservando os dados locais | `./scripts/down.sh` |
+
+A aplicação web e a futura API de parceiros usam a mesma origem, `http://localhost:3000`. Em `http://localhost:3000/health`, a resposta saudável inclui `"gateway": "simulado"`. Nenhuma chave de pagamento é necessária.
+
+Para rodar duas cópias, use um `COMPOSE_PROJECT_NAME` único e um `CATRACA_PORT` livre em cada uma. Mantenha o mesmo nome de projeto ao executar a carga inicial, consultar logs e derrubar aquela cópia.
+
+## Artefatos
+
+- [Regras do projeto](AGENTS.md)
+- [PRD, dependências e critérios de aceite](docs/PRD.md)
+- [Progresso, caminhos das especificações e relatórios mais recentes](docs/prd_progress.json)
+- [Contrato da infraestrutura local](docs/F01-infraestrutura-local/contract.md)
